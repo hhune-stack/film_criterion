@@ -22,6 +22,14 @@ export default function Home() {
                 </div>
               ))}
             </div>
+                        <div className="mt-8 text-right">
+              <Link
+                href="/latest"
+                className="text-xs tracking-[0.15em] text-neutral-500 underline underline-offset-4 transition-opacity hover:opacity-50"
+              >
+                VIEW ALL →
+              </Link>
+            </div>
           </div>
         </section>
         <section id="contribution" className="mx-auto max-w-[1200px] px-8 pb-24">
