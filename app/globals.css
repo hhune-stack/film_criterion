@@ -2,7 +2,7 @@
 
 :root {
   /* Color */
-  --color-paper: #ffffff;
+  --color-paper: #fcfaf5;
   --color-ink: #171717;
 
   /* Typography */
@@ -21,7 +21,7 @@
 }
 
 body {
-  background: #fcfaf5;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
