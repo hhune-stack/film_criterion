@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ArchiveItem from "@/components/ArchiveItem";
 import { getArticles } from "@/data/articles";
 
@@ -9,9 +10,14 @@ export default async function ArchiveRangePage({
 }) {
   const { range } = await params;
 
-  const [startText, endText] = range.split("-");
-  const start = Number(startText);
-  const end = Number(endText);
+  const match = range.match(/^(\d{4})-(\d{4})$/);
+
+  if (!match) notFound();
+
+  const start = Number(match[1]);
+  const end = Number(match[2]);
+
+  if (start < 1 || end < start) notFound();
 
   const rangeArticles = getArticles()
     .filter((article) => {
@@ -19,8 +25,11 @@ export default async function ArchiveRangePage({
       return number >= start && number <= end;
     })
     .sort(
-      (a, b) => Number(a.number.slice(1)) - Number(b.number.slice(1))
+      (a, b) =>
+        Number(a.number.slice(1)) - Number(b.number.slice(1))
     );
+
+  if (rangeArticles.length === 0) notFound();
 
   return (
     <main>
