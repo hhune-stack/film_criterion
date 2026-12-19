@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
     },
 
-    sitemap:
-      "https://contrecamp-e18gvas07-hhu4.vercel.app/sitemap.xml",
+sitemap:
+  "https://contrecamp.vercel.app/sitemap.xml",
   };
 }

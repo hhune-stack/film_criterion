@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getArticles } from "@/data/articles";
 
 const baseUrl =
-  "https://contrecamp-e18gvas07-hhu4.vercel.app";
+  "https://contrecamp.vercel.app";
 
 function getValidDate(date: string): Date {
   const match = date.match(/^(\d{4})\.(\d{2})\.(\d{2})$/);
