@@ -16,9 +16,9 @@ const notoSerifJP = Noto_Serif_JP({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    "https://contrecamp-e18gvas07-hhu4.vercel.app"
-  ),
+metadataBase: new URL(
+  "https://contrecamp.vercel.app"
+),
 
   title: {
     default: "CONTRECHAMP",

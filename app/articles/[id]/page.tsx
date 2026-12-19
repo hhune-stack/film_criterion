@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArticleMeta from "@/components/ArticleMeta";
 import ArticleImage from "@/components/ArticleImage";
@@ -10,6 +11,50 @@ import { getArticleById, getArticles } from "@/data/articles";
 
 export function generateStaticParams() {
   return getArticles().map((article) => ({ id: article.number.slice(1) }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const article = getArticleById(id);
+
+  if (!article) {
+    return {};
+  }
+
+  const description =
+    `『${article.film}』(${article.year})。${article.title}。${article.director}監督作品についての映画批評。`;
+
+  return {
+    title: article.title,
+    description,
+
+    openGraph: {
+      title: article.title,
+      description,
+      type: "article",
+      siteName: "CONTRECHAMP",
+      locale: "ja_JP",
+      images: article.image
+        ? [
+            {
+              url: article.image,
+              alt: `『${article.film}』`,
+            },
+          ]
+        : [],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description,
+      images: article.image ? [article.image] : [],
+    },
+  };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ id: string }> }) {
