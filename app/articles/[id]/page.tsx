@@ -38,21 +38,21 @@ export async function generateMetadata({
       type: "article",
       siteName: "CONTRECHAMP",
       locale: "ja_JP",
-      images: article.image
-        ? [
-            {
-              url: article.image,
-              alt: `『${article.film}』`,
-            },
-          ]
-        : [],
+images: [
+  {
+    url: article.image || "/ogp.png",
+    alt: article.image
+      ? `『${article.film}』`
+      : "CONTRECHAMP",
+  },
+],
     },
 
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description,
-      images: article.image ? [article.image] : [],
+      images: [article.image || "/ogp.png"],
     },
   };
 }

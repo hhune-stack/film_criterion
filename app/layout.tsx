@@ -28,20 +28,29 @@ metadataBase: new URL(
   description:
     "映画を読むための批評。映画から世界へ向けて思考を開く。",
 
-  openGraph: {
-    title: "CONTRECHAMP",
-    description:
-      "映画を読むための批評。映画から世界へ向けて思考を開く。",
-    type: "website",
-    locale: "ja_JP",
-    siteName: "CONTRECHAMP",
-  },
+openGraph: {
+  title: "CONTRECHAMP",
+  description:
+    "映画を読むための批評。映画から世界へ向けて思考を開く。",
+  type: "website",
+  locale: "ja_JP",
+  siteName: "CONTRECHAMP",
+  images: [
+    {
+      url: "/ogp.png",
+      width: 1200,
+      height: 630,
+      alt: "CONTRECHAMP",
+    },
+  ],
+},
 
   twitter: {
     card: "summary_large_image",
     title: "CONTRECHAMP",
     description:
       "映画を読むための批評。映画から世界へ向けて思考を開く。",
+        images: ["/ogp.png"],
   },
 
   robots: {
