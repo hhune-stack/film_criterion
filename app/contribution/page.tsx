@@ -114,10 +114,22 @@ export default function ContributionPage() {
                 ご寄稿を希望される方へ
               </h2>
 
-              <p className="mt-6 text-[14px] leading-[2.1] text-neutral-600">
-                現在、寄稿に関する詳細な応募方法を準備しています。
-                募集方法が決まり次第、こちらでご案内します。
-              </p>
+<div className="mt-5 max-w-[560px] text-[14px] leading-[1.8] text-neutral-600">
+  <p>
+    ご寄稿に関するお問い合わせは、以下のメールアドレスまでご連絡ください。
+  </p>
+
+  <a
+    href="mailto:contrecamp.info@gmail.com"
+    className="mt-3 inline-block border-b border-neutral-400 pb-1 text-[15px] tracking-[0.02em] text-neutral-800 transition-opacity hover:opacity-50"
+  >
+    contrecamp.info@gmail.com
+  </a>
+
+  <p className="mt-3">
+    原稿の募集方法や掲載に関する詳細については、お問い合わせいただいた際にご案内します。
+  </p>
+</div>
             </div>
           </div>
 
