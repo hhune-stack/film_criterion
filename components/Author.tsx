@@ -33,9 +33,9 @@ export default function Author({
           </p>
         )}
 
-        <p className="mt-3 text-[12px] leading-[2.1] text-neutral-500">
-          {bio}
-        </p>
+        <p className="mt-3 whitespace-pre-line text-[12px] leading-[2.1] text-neutral-500">
+  {bio}
+</p>
 
         {(instagram || website || email) && (
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
