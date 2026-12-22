@@ -1,4 +1,3 @@
-
 ---
 slug: "honda"
 name: "本多優之介"

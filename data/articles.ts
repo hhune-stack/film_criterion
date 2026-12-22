@@ -156,7 +156,11 @@ export function getArticles(): Article[] {
 
   return fs
     .readdirSync(articlesDirectory)
-    .filter((fileName) => fileName.endsWith(".md"))
+    .filter(
+  (fileName) =>
+    fileName.endsWith(".md") &&
+    !fileName.startsWith("_")
+)
     .map((fileName) => {
       const source = fs.readFileSync(
         path.join(articlesDirectory, fileName),
