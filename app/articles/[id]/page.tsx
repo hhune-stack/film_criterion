@@ -85,6 +85,7 @@ if (!article) notFound();
   bio={article.author.bio}
   instagram={article.author.instagram}
   website={article.author.website}
+  email={article.author.email}
 /><div className="pb-20"><RelatedArticles articles={relatedArticles} /></div></div>
     </article></main>
   );

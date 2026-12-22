@@ -1,3 +1,4 @@
+
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -27,19 +28,22 @@ export type Article = {
   body: BodyBlock[];
   references: string[];
   author: {
-  name: string;
-  title?: string;
-  bio: string;
-  instagram?: string;
-  website?: string;
-};
+    name: string;
+    title?: string;
+    bio: string;
+    instagram?: string;
+    website?: string;
+    email?: string;
+  };
   related: string[];
 };
 
 const articlesDirectory = path.join(process.cwd(), "content", "articles");
 
 function stringValue(value: unknown): string {
-  return typeof value === "string" || typeof value === "number" ? String(value) : "";
+  return typeof value === "string" || typeof value === "number"
+    ? String(value)
+    : "";
 }
 
 function stringList(value: unknown): string[] {
@@ -68,20 +72,30 @@ function parseBody(content: string): BodyBlock[] {
 
     if (trimmed.startsWith("## ")) {
       flushParagraph();
-      blocks.push({ type: "heading", text: trimmed.replace(/^##\s+/, "") });
+      blocks.push({
+        type: "heading",
+        text: trimmed.replace(/^##\s+/, ""),
+      });
       continue;
     }
 
     if (trimmed.startsWith("> ")) {
       flushParagraph();
-      blocks.push({ type: "quote", text: trimmed.replace(/^>\s+/, "") });
+      blocks.push({
+        type: "quote",
+        text: trimmed.replace(/^>\s+/, ""),
+      });
       continue;
     }
 
     const image = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (image) {
       flushParagraph();
-      blocks.push({ type: "image", alt: image[1], src: image[2] });
+      blocks.push({
+        type: "image",
+        alt: image[1],
+        src: image[2],
+      });
       continue;
     }
 
@@ -93,7 +107,10 @@ function parseBody(content: string): BodyBlock[] {
 }
 
 function sortNewestFirst(a: Article, b: Article) {
-  return Number(b.number.replace(/^#/, "")) - Number(a.number.replace(/^#/, ""));
+  return (
+    Number(b.number.replace(/^#/, "")) -
+    Number(a.number.replace(/^#/, ""))
+  );
 }
 
 export function getArticles(): Article[] {
@@ -103,14 +120,25 @@ export function getArticles(): Article[] {
     .readdirSync(articlesDirectory)
     .filter((fileName) => fileName.endsWith(".md"))
     .map((fileName) => {
-      const source = fs.readFileSync(path.join(articlesDirectory, fileName), "utf8");
+      const source = fs.readFileSync(
+        path.join(articlesDirectory, fileName),
+        "utf8"
+      );
+
       const { data, content } = matter(source);
-      const author = data.author && typeof data.author === "object" ? data.author : {};
+
+      const author =
+        data.author && typeof data.author === "object"
+          ? data.author
+          : {};
 
       return {
         number: stringValue(data.number),
-        // published を書かない記事は公開。false の記事だけ下書きとして除外する。
+
+        // published を書かない記事は公開。
+        // false の記事だけ下書きとして除外する。
         published: data.published !== false,
+
         category: stringValue(data.category),
         date: stringValue(data.date),
         title: stringValue(data.title),
@@ -121,18 +149,25 @@ export function getArticles(): Article[] {
         year: stringValue(data.year),
         releaseNote: stringValue(data.releaseNote),
         duration: stringValue(data.duration),
+
         image: stringValue(data.image) || undefined,
         officialSite: stringValue(data.officialSite) || undefined,
+
         themes: stringList(data.themes),
         body: parseBody(content),
         references: stringList(data.references),
+
         author: {
-  name: stringValue(author.name) || "著者名",
-  title: stringValue(author.title) || undefined,
-  bio: stringValue(author.bio) || "映画について批評を書いています。",
-  instagram: stringValue(author.instagram) || undefined,
-  website: stringValue(author.website) || undefined,
-},
+          name: stringValue(author.name) || "著者名",
+          title: stringValue(author.title) || undefined,
+          bio:
+            stringValue(author.bio) ||
+            "映画について批評を書いています。",
+          instagram: stringValue(author.instagram) || undefined,
+          website: stringValue(author.website) || undefined,
+          email: stringValue(author.email) || undefined,
+        },
+
         related: stringList(data.related),
       } satisfies Article;
     })

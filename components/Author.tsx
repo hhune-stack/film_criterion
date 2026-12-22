@@ -5,6 +5,7 @@ type AuthorProps = {
   bio: string;
   instagram?: string;
   website?: string;
+  email?: string;
 };
 
 export default function Author({
@@ -13,6 +14,7 @@ export default function Author({
   bio,
   instagram,
   website,
+  email,
 }: AuthorProps) {
   return (
     <section className="mt-10 border-t border-neutral-300 pt-6">
@@ -35,7 +37,7 @@ export default function Author({
           {bio}
         </p>
 
-        {(instagram || website) && (
+        {(instagram || website || email) && (
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
             {instagram && (
               <a
@@ -56,6 +58,15 @@ export default function Author({
                 className="text-[11px] tracking-[0.05em] text-neutral-500 underline underline-offset-4 transition-opacity hover:opacity-50"
               >
                 Website ↗
+              </a>
+            )}
+
+            {email && (
+              <a
+                href={`mailto:${email}`}
+                className="text-[11px] tracking-[0.05em] text-neutral-500 underline underline-offset-4 transition-opacity hover:opacity-50"
+              >
+                Contact ↗
               </a>
             )}
           </div>
