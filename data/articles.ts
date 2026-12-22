@@ -9,6 +9,16 @@ export type BodyBlock =
   | { type: "quote"; text: string }
   | { type: "image"; src: string; alt: string; caption?: string };
 
+export type Author = {
+  slug: string;
+  name: string;
+  title?: string;
+  bio: string;
+  instagram?: string;
+  website?: string;
+  email?: string;
+};
+
 export type Article = {
   number: string;
   published: boolean;
@@ -27,18 +37,12 @@ export type Article = {
   themes: string[];
   body: BodyBlock[];
   references: string[];
-  author: {
-    name: string;
-    title?: string;
-    bio: string;
-    instagram?: string;
-    website?: string;
-    email?: string;
-  };
+  author: Author;
   related: string[];
 };
 
 const articlesDirectory = path.join(process.cwd(), "content", "articles");
+const authorsDirectory = path.join(process.cwd(), "content", "authors");
 
 function stringValue(value: unknown): string {
   return typeof value === "string" || typeof value === "number"
@@ -113,6 +117,40 @@ function sortNewestFirst(a: Article, b: Article) {
   );
 }
 
+// 著者データを読み込む
+export function getAuthors(): Author[] {
+  if (!fs.existsSync(authorsDirectory)) return [];
+
+  return fs
+    .readdirSync(authorsDirectory)
+    .filter((fileName) => fileName.endsWith(".md"))
+    .map((fileName) => {
+      const source = fs.readFileSync(
+        path.join(authorsDirectory, fileName),
+        "utf8"
+      );
+
+      const { data } = matter(source);
+
+      return {
+        slug: stringValue(data.slug),
+        name: stringValue(data.name),
+        title: stringValue(data.title) || undefined,
+        bio: stringValue(data.bio),
+        instagram: stringValue(data.instagram) || undefined,
+        website: stringValue(data.website) || undefined,
+        email: stringValue(data.email) || undefined,
+      };
+    })
+    .filter((author) => author.slug && author.name);
+}
+
+// 著者IDから著者データを取得する
+export function getAuthorBySlug(slug: string): Author | undefined {
+  return getAuthors().find((author) => author.slug === slug);
+}
+
+// 記事データを読み込む
 export function getArticles(): Article[] {
   if (!fs.existsSync(articlesDirectory)) return [];
 
@@ -127,10 +165,19 @@ export function getArticles(): Article[] {
 
       const { data, content } = matter(source);
 
-      const author =
-        data.author && typeof data.author === "object"
+      // 記事に記載された著者IDからプロフィールを取得
+      const authorSlug =
+        typeof data.author === "string"
           ? data.author
-          : {};
+          : "";
+
+      const author = getAuthorBySlug(authorSlug);
+
+      if (!author) {
+        throw new Error(
+          `著者 "${authorSlug}" が見つかりません。記事: ${fileName}`
+        );
+      }
 
       return {
         number: stringValue(data.number),
@@ -157,16 +204,7 @@ export function getArticles(): Article[] {
         body: parseBody(content),
         references: stringList(data.references),
 
-        author: {
-          name: stringValue(author.name) || "著者名",
-          title: stringValue(author.title) || undefined,
-          bio:
-            stringValue(author.bio) ||
-            "映画について批評を書いています。",
-          instagram: stringValue(author.instagram) || undefined,
-          website: stringValue(author.website) || undefined,
-          email: stringValue(author.email) || undefined,
-        },
+        author,
 
         related: stringList(data.related),
       } satisfies Article;
