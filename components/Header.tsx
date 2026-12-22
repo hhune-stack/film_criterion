@@ -101,8 +101,19 @@ export default function Header() {
                 </Link>
               </li>
 
+{/* AUTHORS */}
+<li>
+  <Link
+    href="/authors"
+    onClick={() => setIsOpen(false)}
+    className="text-sm tracking-[0.18em] hover:opacity-50"
+  >
+    AUTHORS
+  </Link>
+</li>
+
               {/* THEME INDEX */}
-              <li className="pt-6">
+              <li className="pt-0">
                 <Link
                   href="/theme"
                   onClick={() => setIsOpen(false)}
@@ -110,10 +121,6 @@ export default function Header() {
                 >
                   THEME INDEX
                 </Link>
-
-                <p className="mt-2 text-xs leading-6 text-neutral-400">
-                  映画をめぐる主題
-                </p>
               </li>
 
               {/* ABOUT */}
@@ -125,10 +132,6 @@ export default function Header() {
                 >
                   ABOUT
                 </Link>
-
-                <p className="mt-2 text-xs leading-6 text-neutral-400">
-                  CONTRECHAMPについて
-                </p>
               </li>
 
               {/* CONTRIBUTION */}
