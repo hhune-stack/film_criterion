@@ -79,7 +79,13 @@ if (!article) notFound();
       {article.image && <ArticleImage src={article.image} film={article.film} />}
       <hr className="my-14 border-neutral-300" />
       <ArticleBody body={article.body} />
-      <div className="mt-10 border-t border-neutral-300 pt-10"><References references={article.references} /><Author name={article.author.name} bio={article.author.bio} /><div className="pb-20"><RelatedArticles articles={relatedArticles} /></div></div>
+      <div className="mt-10 border-t border-neutral-300 pt-10"><References references={article.references} /><Author
+  name={article.author.name}
+  title={article.author.title}
+  bio={article.author.bio}
+  instagram={article.author.instagram}
+  website={article.author.website}
+/><div className="pb-20"><RelatedArticles articles={relatedArticles} /></div></div>
     </article></main>
   );
 }

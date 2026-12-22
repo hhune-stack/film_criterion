@@ -1,11 +1,18 @@
+
 type AuthorProps = {
   name: string;
+  title?: string;
   bio: string;
+  instagram?: string;
+  website?: string;
 };
 
 export default function Author({
   name,
+  title,
   bio,
+  instagram,
+  website,
 }: AuthorProps) {
   return (
     <section className="mt-10 border-t border-neutral-300 pt-6">
@@ -18,9 +25,41 @@ export default function Author({
           {name}
         </p>
 
-        <p className="mt-2 text-[12px] leading-6 text-neutral-500">
+        {title && (
+          <p className="mt-1 text-[11px] text-neutral-400">
+            {title}
+          </p>
+        )}
+
+        <p className="mt-3 text-[12px] leading-[2.1] text-neutral-500">
           {bio}
         </p>
+
+        {(instagram || website) && (
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            {instagram && (
+              <a
+                href={instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] tracking-[0.05em] text-neutral-500 underline underline-offset-4 transition-opacity hover:opacity-50"
+              >
+                Instagram ↗
+              </a>
+            )}
+
+            {website && (
+              <a
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] tracking-[0.05em] text-neutral-500 underline underline-offset-4 transition-opacity hover:opacity-50"
+              >
+                Website ↗
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

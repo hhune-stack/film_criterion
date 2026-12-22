@@ -26,7 +26,13 @@ export type Article = {
   themes: string[];
   body: BodyBlock[];
   references: string[];
-  author: { name: string; bio: string };
+  author: {
+  name: string;
+  title?: string;
+  bio: string;
+  instagram?: string;
+  website?: string;
+};
   related: string[];
 };
 
@@ -121,9 +127,12 @@ export function getArticles(): Article[] {
         body: parseBody(content),
         references: stringList(data.references),
         author: {
-          name: stringValue(author.name) || "著者名",
-          bio: stringValue(author.bio) || "映画について批評を書いています。",
-        },
+  name: stringValue(author.name) || "著者名",
+  title: stringValue(author.title) || undefined,
+  bio: stringValue(author.bio) || "映画について批評を書いています。",
+  instagram: stringValue(author.instagram) || undefined,
+  website: stringValue(author.website) || undefined,
+},
         related: stringList(data.related),
       } satisfies Article;
     })
