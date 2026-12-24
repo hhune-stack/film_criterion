@@ -1,5 +1,8 @@
 
+import Link from "next/link";
+
 type AuthorProps = {
+  slug: string;
   name: string;
   title?: string;
   bio: string;
@@ -9,6 +12,7 @@ type AuthorProps = {
 };
 
 export default function Author({
+  slug,
   name,
   title,
   bio,
@@ -23,9 +27,12 @@ export default function Author({
       </p>
 
       <div className="mt-5">
-        <p className="text-[15px] font-serif">
+        <Link
+          href={`/authors/${slug}`}
+          className="inline-block text-[15px] font-serif transition-opacity hover:opacity-50"
+        >
           {name}
-        </p>
+        </Link>
 
         {title && (
           <p className="mt-1 text-[11px] text-neutral-400">
@@ -34,8 +41,8 @@ export default function Author({
         )}
 
         <p className="mt-3 whitespace-pre-line text-[12px] leading-[2.1] text-neutral-500">
-  {bio}
-</p>
+          {bio}
+        </p>
 
         {(instagram || website || email) && (
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
