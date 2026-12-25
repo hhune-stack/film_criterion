@@ -14,7 +14,7 @@ export default function Home() {
       <main>
         <Hero />
 
-        <section className="mx-auto max-w-[1200px] px-8 pb-10">
+        <section className="mx-auto max-w-[1200px] px-7 pb-10 sm:px-8">
           <div className="max-w-[1040px]">
             <div className="pt-0">
               <p className="text-[11px] tracking-[0.28em] text-neutral-500">
@@ -59,7 +59,7 @@ export default function Home() {
 
         <section
           id="contribution"
-          className="mx-auto max-w-[1200px] px-8 pb-8"
+          className="mx-auto max-w-[1200px] px-7 pb-8 sm:px-8"
         >
           <div className="max-w-[1040px] border-t border-neutral-300 pt-8">
             <p className="text-[11px] tracking-[0.2em] text-neutral-500">
@@ -67,7 +67,7 @@ export default function Home() {
             </p>
 
             <div className="mt-3 max-w-[640px]">
-              <h2 className="font-serif text-[24px] tracking-tight">
+              <h2 className="font-serif text-[20px] tracking-tight sm:text-[24px]">
                 寄稿について
               </h2>
 

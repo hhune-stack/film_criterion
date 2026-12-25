@@ -83,7 +83,7 @@ export default async function ArticlePage({
 
   return (
     <main>
-      <article className="mx-auto max-w-[720px] py-20">
+      <article className="mx-auto w-full max-w-[720px] px-7 py-16 sm:px-8 sm:py-20">
         <Link
           href="/"
           className="text-[12px] tracking-[0.12em] text-neutral-400 transition-opacity hover:opacity-50"
@@ -91,17 +91,17 @@ export default async function ArticlePage({
           ← CONTRECHAMP
         </Link>
 
-        <div className="mt-12 flex items-center gap-4 text-[11px] tracking-[0.18em] text-neutral-500">
+        <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] tracking-[0.18em] text-neutral-500">
           <span>{article.number}</span>
           <span>{article.category}</span>
           <span>{article.date}</span>
         </div>
 
-        <h1 className="mt-5 text-[40px] font-serif tracking-tight leading-[1.25]">
+        <h1 className="mt-6 text-[30px] font-serif tracking-tight leading-[1.45] sm:mt-5 sm:text-[40px] sm:leading-[1.25]">
           {article.title}
         </h1>
 
-        <h2 className="-ml-1 mt-3 text-[19px] font-serif">
+        <h2 className="mt-4 text-[18px] font-serif sm:-ml-1 sm:text-[19px] sm:mt-3">
           『{article.film}』
         </h2>
 

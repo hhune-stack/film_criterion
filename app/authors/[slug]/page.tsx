@@ -1,4 +1,5 @@
 
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArchiveItem from "@/components/ArchiveItem";
@@ -45,20 +46,20 @@ export default async function AuthorPage({
 
   return (
     <main>
-      <section className="mx-auto max-w-[720px] px-8 pt-20 pb-24">
-        <a
+      <section className="mx-auto max-w-[720px] px-7 pt-16 pb-24 sm:px-8 sm:pt-20">
+        <Link
           href="/authors"
           className="text-[12px] tracking-[0.12em] text-neutral-400 transition-opacity hover:opacity-50"
         >
           ← AUTHORS
-        </a>
+        </Link>
 
         <div className="mt-12 border-b border-neutral-300 pb-10">
           <p className="text-[11px] tracking-[0.2em] text-neutral-400">
             AUTHOR
           </p>
 
-          <h1 className="mt-5 text-[32px] font-serif tracking-tight">
+          <h1 className="mt-5 text-[25px] font-serif tracking-tight sm:text-[32px]">
             {author.name}
           </h1>
 

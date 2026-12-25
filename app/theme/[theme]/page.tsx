@@ -1,3 +1,4 @@
+
 import { notFound } from "next/navigation";
 import ArticleCard from "@/components/ArticleCard";
 import { getArticles } from "@/data/articles";
@@ -20,14 +21,14 @@ export default async function ThemeDetailPage({
 
   return (
     <main>
-      <section className="mx-auto max-w-[1200px] px-8 pt-28 pb-24">
+      <section className="mx-auto max-w-[1200px] px-7 pt-28 pb-24 sm:px-8">
         <div className="max-w-[1040px]">
           <div className="border-b border-neutral-300 pb-8">
             <p className="text-[11px] tracking-[0.2em] text-neutral-400">
               THEME
             </p>
 
-            <h1 className="mt-4 text-[40px] font-serif tracking-tight">
+            <h1 className="mt-4 text-[30px] font-serif tracking-tight sm:text-[40px]">
               {decodedTheme}
             </h1>
 

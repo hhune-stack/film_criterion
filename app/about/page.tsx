@@ -2,7 +2,7 @@
 export default function AboutPage() {
   return (
     <main>
-      <section className="mx-auto max-w-[1200px] px-8 pt-28 pb-8">
+      <section className="mx-auto max-w-[1200px] px-7 pt-28 pb-8 sm:px-8">
         <div className="max-w-[1040px]">
 
           {/* Page Header */}
@@ -11,14 +11,14 @@ export default function AboutPage() {
               ABOUT
             </p>
 
-            <h1 className="mt-4 font-serif text-[40px] tracking-tight">
+            <h1 className="mt-4 font-serif text-[25px] tracking-tight sm:text-[40px]">
               CONTRECHAMPについて
             </h1>
           </div>
 
           {/* Statement */}
           <div className="mt-6 max-w-[680px]">
-            <p className="font-serif text-[22px] leading-[1.9] tracking-tight">
+            <p className="font-serif text-[18px] leading-[1.9] tracking-tight sm:text-[22px]">
               CONTRECHAMPは、映画について考えるための批評の場です。
             </p>
 
@@ -37,28 +37,23 @@ export default function AboutPage() {
 
               <p>
                 一本の映画を起点として別の場所へ思考を開いていく。
-               そのための批評を掲載します。
+                そのための批評を掲載します。
               </p>
             </div>
           </div>
 
           {/* Editorial Policy */}
-          <div className="mt-8 border-t border-neutral-300 pt-8">
-            <p className="text-[11px] tracking-[0.2em] text-neutral-400">
-              EDITORIAL POLICY
-            </p>
+          <div className="mt-4 border-t border-neutral-300 pt-8">
 
-            <div className="mt-3 max-w-[680px]">
-              <h2 className="font-serif text-[24px] tracking-tight">
+            <div className="mt-0 max-w-[680px]">
+              <h2 className="font-serif text-[18px] tracking-tight sm:text-[24px]">
                 新作と旧作
               </h2>
 
               <div className="mt-6 space-y-5 text-[14px] leading-[2.1] text-neutral-600">
                 <p>
                   CONTRECHAMPでは、新作と旧作を強く分けません。
-                </p>
-
-                <p>
+                <br />
                   公開されたばかりの映画も、すでに長い時間を経た映画も、
                   いま読むことができるという一点において並べられます。
                   <br />
@@ -72,13 +67,10 @@ export default function AboutPage() {
           </div>
 
           {/* Writing */}
-          <div className="mt-8 border-t border-neutral-300 pt-8">
-            <p className="text-[11px] tracking-[0.2em] text-neutral-400">
-              WRITING
-            </p>
+          <div className="mt-4 border-t border-neutral-300 pt-8">
 
-            <div className="mt-3 max-w-[680px]">
-              <h2 className="font-serif text-[24px] tracking-tight">
+            <div className="mt-0 max-w-[680px]">
+              <h2 className="font-serif text-[18px] tracking-tight sm:text-[24px]">
                 批評を書くということ
               </h2>
 
@@ -86,12 +78,10 @@ export default function AboutPage() {
                 <p>
                   映画について書くことは、
                   映画を説明することだけではありません。
-                </p>
-
-                <p>
+                <br />
                   ひとつの画面、ひとつの身体、ひとつの時間から、
                   まだ言葉になっていないものを考える。
-                  CONTRECHAMPは、そのような文章を大切にします。
+                  CONTRECHAMPは、そんな文章を大切にします。
                 </p>
               </div>
             </div>
